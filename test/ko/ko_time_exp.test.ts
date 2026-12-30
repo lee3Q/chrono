@@ -81,3 +81,31 @@ test("Test - Negative cases", function () {
     // "2시간" = "2 hours" (a duration, not 2 o'clock)
     testUnexpectedResult(chrono.ko, "2시간 걸려요");
 });
+
+test("Test - Spaced Korean eleven with PM", function () {
+    // The meeting starts at 11 PM.
+    testSingleCase(chrono.ko, "회의는 오후열 한 시에 시작합니다", new Date(2012, 7, 10, 12), (result) => {
+        expect(result.index).toBe(4);
+        expect(result.text).toBe("오후열 한 시");
+        expect(result.start.get("hour")).toBe(23);
+    });
+});
+
+test("Test - Spaced Korean twelve with AM", function () {
+    // The train leaves at half past midnight.
+    testSingleCase(chrono.ko, "기차는 오전 열 두 시 반에 출발합니다", new Date(2012, 7, 10, 12), (result) => {
+        expect(result.index).toBe(4);
+        expect(result.text).toBe("오전 열 두 시 반");
+        expect(result.start.get("hour")).toBe(0);
+        expect(result.start.get("minute")).toBe(30);
+    });
+});
+
+test("Test - Row number before a Korean hour", function () {
+    // Row 1 departs at two. The row counter 열 is unrelated to the hour.
+    testSingleCase(chrono.ko, "1열 두 시 출발", new Date(2012, 7, 10, 12), (result) => {
+        expect(result.index).toBe(3);
+        expect(result.text).toBe("두 시");
+        expect(result.start.get("hour")).toBe(2);
+    });
+});

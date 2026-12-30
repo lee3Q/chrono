@@ -13,7 +13,7 @@ import { HOUR_WORD, parseHour } from "../constants";
  */
 const PATTERN = new RegExp(
     "(?:(?<period>오전|오후|새벽|아침|점심|낮|저녁|밤)\\s*)?" +
-        "(?<hour>\\d{1,2}|" +
+        "(?<hour>\\d{1,2}|열 +[한두]|" +
         Object.keys(HOUR_WORD)
             .sort((a, b) => b.length - a.length)
             .join("|") +
@@ -30,6 +30,12 @@ export default class KOTimeExpressionParser implements Parser {
     }
 
     extract(context: ParsingContext, match: RegExpMatchArray) {
+        // In "1열 두 시" (row 1, two o'clock), 열 belongs to the preceding word or number.
+        const period = match.groups.period;
+        if (!period && match.groups.hour.startsWith("열 ") && /[가-힣\d]/.test(context.text[match.index - 1])) {
+            return null;
+        }
+
         let hour = parseHour(match.groups.hour);
         const minute = match.groups.half ? 30 : match.groups.minute ? parseInt(match.groups.minute) : 0;
         if (hour === undefined || hour > 24 || minute > 59) {
@@ -37,7 +43,6 @@ export default class KOTimeExpressionParser implements Parser {
         }
 
         const components = context.createParsingComponents();
-        const period = match.groups.period;
         if (period) {
             const isAM = AM_PERIODS.includes(period);
             if (period === "밤" && hour === 12) {
