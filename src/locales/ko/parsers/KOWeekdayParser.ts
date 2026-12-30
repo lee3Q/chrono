@@ -59,6 +59,9 @@ export default class KOWeekdayParser implements Parser {
         let components = new ParsingComponents(context.reference);
         components = components.addDurationAsImplied({ day: days });
         components.assign("weekday", weekday);
+        if (WEEK_OFFSET[week] < 0) {
+            components.addTag("result/lastWeekday");
+        }
         return components;
     }
 }

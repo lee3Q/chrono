@@ -63,6 +63,30 @@ test("Test - Weekday in a relative week", function () {
     });
 });
 
+test("forwardDate keeps 지난주 수요일 (Wednesday of last week) in the past", () => {
+    const refDate = new Date(2012, 8 - 1, 10, 12);
+    testSingleCase(chrono.ko, "지난주 수요일", refDate, { forwardDate: true }, (result) => {
+        expect(result.text).toBe("지난주 수요일");
+        expect(result.start).toBeDate(new Date(2012, 8 - 1, 1, 12));
+    });
+});
+
+test("forwardDate keeps 저번 주 일요일 오전 9시 (Sunday of last week at 9 AM) in the past", () => {
+    const refDate = new Date(2012, 8 - 1, 10, 12);
+    testSingleCase(chrono.ko, "저번 주 일요일 오전 9시", refDate, { forwardDate: true }, (result) => {
+        expect(result.text).toBe("저번 주 일요일 오전 9시");
+        expect(result.start).toBeDate(new Date(2012, 8 - 1, 5, 9));
+    });
+});
+
+test("forwardDate still moves 금요일 오전 9시 (Friday at 9 AM) past the reference time", () => {
+    const refDate = new Date(2012, 8 - 1, 10, 12);
+    testSingleCase(chrono.ko, "금요일 오전 9시", refDate, { forwardDate: true }, (result) => {
+        expect(result.text).toBe("금요일 오전 9시");
+        expect(result.start).toBeDate(new Date(2012, 8 - 1, 17, 9));
+    });
+});
+
 test("Test - Negative cases", function () {
     // "일정 공유" = "share the schedule" (일 is not Sunday here)
     testUnexpectedResult(chrono.ko, "일정 공유");
