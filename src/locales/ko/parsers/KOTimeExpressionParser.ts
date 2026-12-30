@@ -32,7 +32,7 @@ export default class KOTimeExpressionParser implements Parser {
     extract(context: ParsingContext, match: RegExpMatchArray) {
         // In "1열 두 시" (row 1, two o'clock), 열 belongs to the preceding word or number.
         const period = match.groups.period;
-        if (!period && match.groups.hour.startsWith("열 ") && /[가-힣\d]/.test(context.text[match.index - 1])) {
+        if (!period && match.groups.hour.startsWith("열 ") && /[가-힣A-Za-z\d]/.test(context.text[match.index - 1])) {
             return null;
         }
 

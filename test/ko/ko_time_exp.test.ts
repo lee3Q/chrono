@@ -109,3 +109,12 @@ test("Test - Row number before a Korean hour", function () {
         expect(result.start.get("hour")).toBe(2);
     });
 });
+
+test("Test - Row letter before a Korean hour", function () {
+    // Row A enters at two.
+    testSingleCase(chrono.ko, "A열 두 시 입장", new Date(2012, 7, 10, 12), (result) => {
+        expect(result.index).toBe(3);
+        expect(result.text).toBe("두 시");
+        expect(result.start.get("hour")).toBe(2);
+    });
+});
