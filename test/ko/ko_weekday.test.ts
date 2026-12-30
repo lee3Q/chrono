@@ -39,6 +39,13 @@ test("Test - Weekday in a relative week", function () {
         expect(result.start).toBeDate(new Date(2012, 8 - 1, 1, 12));
     });
 
+    // "지지난주 수요일" = Wednesday of the week before last
+    testSingleCase(chrono.ko, "회의는 지지난주 수요일에 했어요", new Date(2012, 8 - 1, 10, 12), (result) => {
+        expect(result.index).toBe(4);
+        expect(result.text).toBe("지지난주 수요일");
+        expect(result.start).toBeDate(new Date(2012, 7 - 1, 25, 12));
+    });
+
     // "이번주 일요일" = Sunday of this week (the week ends on Sunday)
     testSingleCase(chrono.ko, "이번주 일요일", new Date(2012, 8 - 1, 10, 12), (result) => {
         expect(result.start).toBeDate(new Date(2012, 8 - 1, 12, 12));

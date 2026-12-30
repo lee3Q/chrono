@@ -39,6 +39,7 @@ export function parseHour(text: string): number {
  * Relative week words: "지난주" (last week), "이번주" (this week), "다음주" (next week), "다다음주" (the week after next).
  */
 export const WEEK_OFFSET: { [word: string]: number } = {
+    "지지난": -2,
     "지난": -1,
     "저번": -1,
     "이번": 0,
